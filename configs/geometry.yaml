@@ -1,0 +1,26 @@
+project_root: ..
+task: geometry_measurement
+seed: 0
+dataset:
+  name: point_cloud
+  source_id: null
+inputs:
+  point_cloud: null
+required_inputs: [point_cloud]
+required_fields: [dataset.source_id, geometry.coordinate_frame, geometry.original_to_m]
+geometry:
+  coordinate_frame: null
+  original_to_m: null
+  unit: m
+parameters:
+  voxel_size_m: 0.005
+  outlier_method: statistical
+  neighbors: 20
+  std_ratio: 2.0
+  normal_neighbors: 30
+  model: plane
+  distance_threshold_m: 0.005
+  max_iterations: 1000
+  least_squares_refinement: true
+# These are starting examples, not validated sensor-specific thresholds.
+output_dir: outputs/geometry

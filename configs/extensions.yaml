@@ -1,0 +1,18 @@
+project_root: ..
+task: global_registration
+seed: 0
+dataset:
+  name: point_cloud
+  source_id: null
+inputs:
+  source: null
+  target: null
+required_inputs: [source, target]
+required_fields: [dataset.source_id, geometry.source_frame, geometry.target_frame]
+geometry:
+  source_frame: null
+  target_frame: null
+  unit: m
+parameters:
+  voxel_size_m: 0.02
+output_dir: outputs/global_registration

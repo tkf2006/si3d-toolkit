@@ -1,0 +1,67 @@
+# Python 缓存、安装元数据与构建产物
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.eggs/
+pip-wheel-metadata/
+
+# 测试、覆盖率与静态检查缓存
+.pytest_cache/
+/.pytest_tmp*/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# 本地虚拟环境；保留 environment.yml 等可复现的环境配置
+/.venv/
+/venv/
+/env/
+/envs/
+/.conda/
+
+# 本地工具设置、环境变量与凭证；示例配置可以上传
+.idea/
+.vscode/
+/.codex/
+/.agents/
+/.aws/
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# 数据集原文件与压缩包由使用者按文档自行获取
+/data/archives/
+/data/raw/**
+!/data/raw/**/
+!/data/raw/**/.gitkeep
+
+# 本地处理数据；保留空目录占位文件
+/data/processed/**
+!/data/processed/**/
+!/data/processed/**/.gitkeep
+
+# 点云、数组、预览图、运行日志和测试报告均在本地生成
+# 仅保留输出目录的说明和占位文件
+/outputs/*
+!/outputs/README.md
+!/outputs/.gitkeep
+
+# 课程/阶段汇报、报告草稿、PDF 与演示素材不作为工具包发布
+/reports/
+
+# 编辑器临时文件、Notebook 缓存与系统文件
+.ipynb_checkpoints/
+*.swp
+*.swo
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store

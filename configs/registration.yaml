@@ -1,0 +1,21 @@
+project_root: ..
+task: registration
+seed: 0
+dataset:
+  name: point_cloud
+  source_id: null
+inputs:
+  source: null
+  target: null
+  initial_transform: null
+required_inputs: [source, target, initial_transform]
+required_fields: [dataset.source_id, geometry.source_frame, geometry.target_frame]
+geometry:
+  source_frame: null
+  target_frame: null
+  unit: m
+parameters:
+  method: point_to_point
+  max_correspondence_distance_m: 0.03
+  max_iterations: 50
+output_dir: outputs/registration

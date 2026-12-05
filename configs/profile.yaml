@@ -1,0 +1,14 @@
+project_root: ..
+task: profile_adapter
+dataset:
+  name: profile
+inputs:
+  profile: null
+  format_specification: null
+required_inputs: [profile, format_specification]
+required_fields: [geometry.coordinate_frame, geometry.original_to_m]
+geometry:
+  coordinate_frame: null
+  original_to_m: null
+  unit: m
+output_dir: outputs/profiles

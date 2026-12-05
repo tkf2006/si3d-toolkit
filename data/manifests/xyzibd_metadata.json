@@ -1,0 +1,170 @@
+{
+  "organized_at": "2026-11-24",
+  "dataset": "xyzibd",
+  "subset": "val",
+  "scene_count": 15,
+  "sensors": [
+    "photoneo",
+    "realsense",
+    "xyz"
+  ],
+  "frame_records": 2250,
+  "raw_root": "data/raw/xyzibd",
+  "camera_record_source": "per-frame scene_camera_<sensor>.json",
+  "actual_pose_keys": [
+    "R_w2c",
+    "t_w2c"
+  ],
+  "source_archive_roots": {
+    "base": "xyzibd/",
+    "val": "xyzibd_val/"
+  },
+  "root_normalization": "removed exactly one wrapper component from each ZIP; preserved all remaining paths",
+  "default_sample": {
+    "scene": "000000",
+    "sensor": "photoneo",
+    "frame_id": "000000",
+    "camera_record_key": "0"
+  },
+  "sensor_samples": {
+    "photoneo": {
+      "sample_scene": "000000",
+      "sample_frame": "000000",
+      "camera_record_key": "0",
+      "width_from_png_header": 2064,
+      "height_from_png_header": 1544,
+      "bit_depth_from_png_header": 16,
+      "png_color_type": 0,
+      "cam_K_row_major": [
+        2329.0373825994757,
+        0.0,
+        1056.724360034255,
+        0.0,
+        2329.791889630588,
+        721.6946082848939,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "depth_scale": 0.1,
+      "depth_to_m": 0.0001,
+      "rotation_key": "R_w2c",
+      "translation_key": "t_w2c",
+      "translation_to_m": 0.001,
+      "R_w2c": [
+        0.9999752161051676,
+        -0.0034193209879854964,
+        -0.006098909142999326,
+        0.002952485248047022,
+        0.9971832986408284,
+        -0.07494263984106213,
+        0.0063381438771268625,
+        0.07492246720846266,
+        0.9971689529625419
+      ],
+      "t_w2c_raw_mm": [
+        -9.762608298196898,
+        41.46077883210124,
+        15.136561891912775
+      ],
+      "metadata_source": "data/raw/xyzibd/val/000000/scene_camera_photoneo.json",
+      "cross_sensor_pixel_alignment": "not assumed",
+      "numerical_validation": "not performed"
+    },
+    "realsense": {
+      "sample_scene": "000000",
+      "sample_frame": "000000",
+      "camera_record_key": "0",
+      "width_from_png_header": 1280,
+      "height_from_png_header": 720,
+      "bit_depth_from_png_header": 16,
+      "png_color_type": 0,
+      "cam_K_row_major": [
+        913.0384521484375,
+        0.0,
+        640.879638671875,
+        0.0,
+        911.8455810546875,
+        360.77642822265625,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "depth_scale": 0.09999999747378752,
+      "depth_to_m": 9.999999747378752E-05,
+      "rotation_key": "R_w2c",
+      "translation_key": "t_w2c",
+      "translation_to_m": 0.001,
+      "R_w2c": [
+        0.9994478270283788,
+        0.020692830021000485,
+        0.025984047300910574,
+        -0.015599072477616575,
+        0.9830169910566952,
+        -0.18284963305574245,
+        -0.029326303261311262,
+        0.1823430859150093,
+        0.9827972109076524
+      ],
+      "t_w2c_raw_mm": [
+        39.98294726223166,
+        148.10553135989733,
+        -24.36325155506589
+      ],
+      "metadata_source": "data/raw/xyzibd/val/000000/scene_camera_realsense.json",
+      "cross_sensor_pixel_alignment": "not assumed",
+      "numerical_validation": "not performed"
+    },
+    "xyz": {
+      "sample_scene": "000000",
+      "sample_frame": "000000",
+      "camera_record_key": "0",
+      "width_from_png_header": 1440,
+      "height_from_png_header": 1080,
+      "bit_depth_from_png_header": 16,
+      "png_color_type": 0,
+      "cam_K_row_major": [
+        1801.6524444846386,
+        0.0,
+        748.2332091036108,
+        0.0,
+        1802.5745342997075,
+        553.9293257110933,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "depth_scale": 0.09999999747378752,
+      "depth_to_m": 9.999999747378752E-05,
+      "rotation_key": "R_w2c",
+      "translation_key": "t_w2c",
+      "translation_to_m": 0.001,
+      "R_w2c": [
+        0.9999908525733882,
+        0.000591479277643022,
+        0.0041555048469690435,
+        -0.00010311378670838237,
+        0.9931782805606716,
+        -0.1166043228930145,
+        -0.004195975666410541,
+        0.11660253884437352,
+        0.9931695124531317
+      ],
+      "t_w2c_raw_mm": [
+        -3.05328235464976,
+        104.4896775047159,
+        -26.84924159777567
+      ],
+      "metadata_source": "data/raw/xyzibd/val/000000/scene_camera_xyz.json",
+      "cross_sensor_pixel_alignment": "not assumed",
+      "numerical_validation": "not performed"
+    }
+  },
+  "license_reference": "https://huggingface.co/datasets/bop-benchmark/xyzibd",
+  "scope": "archive extraction, file cataloguing and metadata transcription only; no project workflows, tests or experiments",
+  "calibration_record_count": 4695,
+  "calibration_only_record_count": 2445,
+  "availability_note": "scene_camera files contain additional camera records not accompanied by released images in these archives; usable frame manifest contains only actual image/depth pairs. Original metadata is preserved unchanged.",
+  "frame_manifest": "data/manifests/xyzibd_frames.csv",
+  "all_calibration_records_manifest": "data/manifests/xyzibd_calibration_records.csv"
+}

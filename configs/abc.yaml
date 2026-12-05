@@ -1,0 +1,15 @@
+project_root: ..
+task: abc_reference
+seed: 0
+dataset:
+  name: abc
+inputs:
+  cad: null
+  reference_metadata: null
+required_inputs: [cad, reference_metadata]
+required_fields: [geometry.coordinate_frame, geometry.original_to_m]
+geometry:
+  coordinate_frame: null
+  original_to_m: null
+  unit: m
+output_dir: outputs/abc

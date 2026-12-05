@@ -1,0 +1,28 @@
+{
+  "organized_at": "2026-11-24",
+  "scope": "filesystem organization and metadata indexing only",
+  "runtime_validation_performed": false,
+  "experiments_performed": false,
+  "original_archives_retained": true,
+  "point_or_image_content_modified": false,
+  "datasets": [
+    {
+      "dataset": "redwood",
+      "root": "data/raw/redwood",
+      "file_count": 15,
+      "bytes": 6996223.0
+    },
+    {
+      "dataset": "eth3d",
+      "root": "data/raw/eth3d",
+      "file_count": 21,
+      "bytes": 650551093.0
+    },
+    {
+      "dataset": "xyzibd",
+      "root": "data/raw/xyzibd",
+      "file_count": 124391,
+      "bytes": 9114243049.0
+    }
+  ]
+}

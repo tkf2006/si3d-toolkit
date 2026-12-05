@@ -1,0 +1,67 @@
+project_root: ..
+task: depth_to_cloud
+seed: 0
+dataset:
+  name: xyzibd
+  subset: val
+  scene: "000000"
+  sensor: photoneo
+  frame_id: "000000"
+  camera_record_key: "0"
+  capture_type: real
+inputs:
+  depth: data/raw/xyzibd/val/000000/depth_photoneo/000000.png
+  image: data/raw/xyzibd/val/000000/gray_photoneo/000000.png
+  scene_camera: data/raw/xyzibd/val/000000/scene_camera_photoneo.json
+  scene_gt: data/raw/xyzibd/val/000000/scene_gt_photoneo.json
+  frame_manifest: data/manifests/xyzibd_frames.csv
+  metadata: data/manifests/xyzibd_metadata.json
+required_inputs: [depth, scene_camera]
+required_fields: [dataset.scene, dataset.sensor, dataset.frame_id, dataset.capture_type, geometry.coordinate_frame]
+geometry:
+  coordinate_frame: xyzibd_photoneo_camera
+  coordinate_frame_template: xyzibd_val_000000_photoneo_camera_{frame_id}
+  unit: m
+camera:
+  model: PINHOLE
+  width: 2064
+  height: 1544
+  dimensions_source: selected_depth_png_IHDR
+  K:
+    - [2329.0373825994757, 0.0, 1056.724360034255]
+    - [0.0, 2329.791889630588, 721.6946082848939]
+    - [0.0, 0.0, 1.0]
+  calibration_source: data/raw/xyzibd/val/000000/scene_camera_photoneo.json
+  calibration_record_key: "0"
+  pixel_origin: top_left_pixel_center
+  source_pixel_origin: top_left_pixel_center
+  pixel_offset_to_internal: [0.0, 0.0]
+  pixel_origin_basis: BOP OpenCV camera convention
+  depth_scale: 0.1
+  original_depth_unit: raw_encoding_scaled_to_mm_by_depth_scale
+  depth_to_m: 0.0001
+  depth_scale_source: per_frame_scene_camera_photoneo_json_record_0
+  depth_semantics: z
+  image_kind: gray
+  image_storage: RGB_identical_channels_for_selected_sample
+  rgb_depth_registered: null
+  image_depth_registered: null
+  cross_sensor_pixel_alignment: not_assumed
+  extrinsic_rotation_key: R_w2c
+  extrinsic_translation_key: t_w2c
+  extrinsic_direction: world_to_camera
+  original_translation_unit: mm
+  translation_to_m: 0.001
+# The adapter must read per-frame depth_scale and use depth_to_m=depth_scale/1000.
+# image can be gray or RGB; do not assume cross-sensor pixel alignment.
+output_dir: outputs/xyzibd
+preparation:
+  status: unified_minimal_read_checked
+  unified_read_report: outputs/checks/readers/read_report.json
+  minimal_sample_manifest: data/manifests/minimal_samples.yaml
+  selected_scene: "000000"
+  selected_sensor: photoneo
+  selected_frame_ids: ["000000", "000001", "000002"]
+  basic_read_audit: data/manifests/minimal_read_audit.json
+  geometric_validation_performed: false
+  point_processing_performed: false

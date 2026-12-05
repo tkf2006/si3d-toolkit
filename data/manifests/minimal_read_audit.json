@@ -1,0 +1,2889 @@
+{
+  "audit_date": "2026-11-25",
+  "scope": "selected minimal samples: raw decoding and metadata checks only",
+  "environment": {
+    "python": "3.11.18",
+    "executable": "D:\\Anaconda3\\envs\\si3d\\python.exe",
+    "numpy": "1.26.4",
+    "Pillow": "12.3.0",
+    "PyYAML": "6.0.4"
+  },
+  "manifest": "data/manifests/minimal_samples.yaml",
+  "datasets": {
+    "redwood": {
+      "status": "passed",
+      "frame_count": 5,
+      "frames": [
+        {
+          "frame_id": "00000",
+          "rgb": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00000.jpg",
+            "bytes": 63425,
+            "sha256": "29468161241d7ef92312991cf0019d7ccf199db1fafbf783d27288ef279d270a",
+            "format": "JPEG",
+            "mode": "RGB",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": false
+          },
+          "depth": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00000.png",
+            "bytes": 93238,
+            "sha256": "3eff7854dd5f056fe6f67ce68999a632fbc1fe6f3555cc00f83528312d6cb186",
+            "format": "PNG",
+            "mode": "I;16",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640
+            ],
+            "dtype": "uint16",
+            "decoded": true,
+            "raw_statistics": {
+              "pixel_count": 307200,
+              "zero_count": 40071,
+              "nan_count": 0,
+              "inf_count": 0,
+              "finite_positive_count": 267129,
+              "finite_positive_ratio": 0.869560546875,
+              "dtype_max_code_count": 0,
+              "raw_min": 0,
+              "raw_max": 2702,
+              "positive_min": 955,
+              "positive_max": 2702
+            },
+            "depth_to_m": 0.001,
+            "positive_range_m": [
+              0.9550000000000001,
+              2.702
+            ],
+            "validity_note": "Finite-positive/zero statistics only. Zero is excluded from usable depth; no undocumented extra sentinel is silently classified as invalid."
+          }
+        },
+        {
+          "frame_id": "00001",
+          "rgb": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00001.jpg",
+            "bytes": 63254,
+            "sha256": "99afaf2e053d57f63b0ef730e6c32d2ae313ad2ef9e83218e253f020188a61df",
+            "format": "JPEG",
+            "mode": "RGB",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": false
+          },
+          "depth": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00001.png",
+            "bytes": 93572,
+            "sha256": "9c2a4fc35748ecc883e0142e5353a4d6da22afde9702db3a580ed767aa2b17f2",
+            "format": "PNG",
+            "mode": "I;16",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640
+            ],
+            "dtype": "uint16",
+            "decoded": true,
+            "raw_statistics": {
+              "pixel_count": 307200,
+              "zero_count": 39472,
+              "nan_count": 0,
+              "inf_count": 0,
+              "finite_positive_count": 267728,
+              "finite_positive_ratio": 0.8715104166666666,
+              "dtype_max_code_count": 0,
+              "raw_min": 0,
+              "raw_max": 2702,
+              "positive_min": 982,
+              "positive_max": 2702
+            },
+            "depth_to_m": 0.001,
+            "positive_range_m": [
+              0.982,
+              2.702
+            ],
+            "validity_note": "Finite-positive/zero statistics only. Zero is excluded from usable depth; no undocumented extra sentinel is silently classified as invalid."
+          }
+        },
+        {
+          "frame_id": "00002",
+          "rgb": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00002.jpg",
+            "bytes": 63672,
+            "sha256": "2c540e0a3c76973b32bcff184ca5dfdec074f262615c4bb5b4d40370429905bd",
+            "format": "JPEG",
+            "mode": "RGB",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": false
+          },
+          "depth": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00002.png",
+            "bytes": 93413,
+            "sha256": "98041b11392817c2781b8853953aa483f707cc19b1c1a9ab2eab6fccac8ee240",
+            "format": "PNG",
+            "mode": "I;16",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640
+            ],
+            "dtype": "uint16",
+            "decoded": true,
+            "raw_statistics": {
+              "pixel_count": 307200,
+              "zero_count": 39017,
+              "nan_count": 0,
+              "inf_count": 0,
+              "finite_positive_count": 268183,
+              "finite_positive_ratio": 0.8729915364583334,
+              "dtype_max_code_count": 0,
+              "raw_min": 0,
+              "raw_max": 2702,
+              "positive_min": 1007,
+              "positive_max": 2702
+            },
+            "depth_to_m": 0.001,
+            "positive_range_m": [
+              1.0070000000000001,
+              2.702
+            ],
+            "validity_note": "Finite-positive/zero statistics only. Zero is excluded from usable depth; no undocumented extra sentinel is silently classified as invalid."
+          }
+        },
+        {
+          "frame_id": "00003",
+          "rgb": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00003.jpg",
+            "bytes": 63241,
+            "sha256": "0ceb63f92fa3c37fe594d480593ff85422c32bcefbfbe468b628af33eeb5f6b3",
+            "format": "JPEG",
+            "mode": "RGB",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": false
+          },
+          "depth": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00003.png",
+            "bytes": 93869,
+            "sha256": "1861e3fc0fc69c60c98d38730f0c8b5e57eba3311b6499356122e73fb3745849",
+            "format": "PNG",
+            "mode": "I;16",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640
+            ],
+            "dtype": "uint16",
+            "decoded": true,
+            "raw_statistics": {
+              "pixel_count": 307200,
+              "zero_count": 38580,
+              "nan_count": 0,
+              "inf_count": 0,
+              "finite_positive_count": 268620,
+              "finite_positive_ratio": 0.8744140625,
+              "dtype_max_code_count": 0,
+              "raw_min": 0,
+              "raw_max": 2676,
+              "positive_min": 1029,
+              "positive_max": 2676
+            },
+            "depth_to_m": 0.001,
+            "positive_range_m": [
+              1.029,
+              2.676
+            ],
+            "validity_note": "Finite-positive/zero statistics only. Zero is excluded from usable depth; no undocumented extra sentinel is silently classified as invalid."
+          }
+        },
+        {
+          "frame_id": "00004",
+          "rgb": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00004.jpg",
+            "bytes": 63495,
+            "sha256": "f32bc60e53da906355e57f879ffabc1195203de19964f3b6e1bd17d1ab14b4ec",
+            "format": "JPEG",
+            "mode": "RGB",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": false
+          },
+          "depth": {
+            "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00004.png",
+            "bytes": 93943,
+            "sha256": "b1dbfb18965ff45e6a927bef653181a4f3a7a99e6638d1190064c3f0dbc60f29",
+            "format": "PNG",
+            "mode": "I;16",
+            "width": 640,
+            "height": 480,
+            "shape": [
+              480,
+              640
+            ],
+            "dtype": "uint16",
+            "decoded": true,
+            "raw_statistics": {
+              "pixel_count": 307200,
+              "zero_count": 38149,
+              "nan_count": 0,
+              "inf_count": 0,
+              "finite_positive_count": 269051,
+              "finite_positive_ratio": 0.8758170572916667,
+              "dtype_max_code_count": 0,
+              "raw_min": 0,
+              "raw_max": 2702,
+              "positive_min": 1052,
+              "positive_max": 2702
+            },
+            "depth_to_m": 0.001,
+            "positive_range_m": [
+              1.052,
+              2.702
+            ],
+            "validity_note": "Finite-positive/zero statistics only. Zero is excluded from usable depth; no undocumented extra sentinel is silently classified as invalid."
+          }
+        }
+      ],
+      "intrinsics_source": "data/raw/redwood/SampleRedwoodRGBDImages/camera_primesense.json",
+      "K_internal": [
+        [
+          525.0,
+          0.0,
+          319.5
+        ],
+        [
+          0.0,
+          525.0,
+          239.5
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "depth_semantics": "z",
+      "depth_semantics_basis": "Open3D Redwood sample format",
+      "rgb_depth_registration": "declared by sample convention; no geometric correspondence test",
+      "trajectory": {
+        "path": "data/raw/redwood/SampleRedwoodRGBDImages/trajectory.log",
+        "direction_status": "deferred_to_multiview_stage"
+      },
+      "checks": [
+        {
+          "name": "Redwood source intrinsics match config",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00000: RGB/depth pair is declared in rgbd.match",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00000.png: scalar depth image",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00000.png: integer raw depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00000.png: contains usable positive depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00000: dimensions match calibration",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00000: RGB and 16-bit depth encodings",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00001: RGB/depth pair is declared in rgbd.match",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00001.png: scalar depth image",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00001.png: integer raw depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00001.png: contains usable positive depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00001: dimensions match calibration",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00001: RGB and 16-bit depth encodings",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00002: RGB/depth pair is declared in rgbd.match",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00002.png: scalar depth image",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00002.png: integer raw depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00002.png: contains usable positive depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00002: dimensions match calibration",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00002: RGB and 16-bit depth encodings",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00003: RGB/depth pair is declared in rgbd.match",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00003.png: scalar depth image",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00003.png: integer raw depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00003.png: contains usable positive depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00003: dimensions match calibration",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00003: RGB and 16-bit depth encodings",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00004: RGB/depth pair is declared in rgbd.match",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00004.png: scalar depth image",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00004.png: integer raw depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00004.png: contains usable positive depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00004: dimensions match calibration",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "Redwood 00004: RGB and 16-bit depth encodings",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "eth3d": {
+      "status": "passed",
+      "view_count": 2,
+      "views": [
+        {
+          "image_id": "1",
+          "quaternion_wxyz": [
+            0.714118,
+            0.695542,
+            -0.0574465,
+            0.0543732
+          ],
+          "translation_m": [
+            0.841517,
+            0.181774,
+            0.202188
+          ],
+          "camera_id": "0",
+          "name": "dslr_images_undistorted/DSC_0634.JPG",
+          "image": {
+            "path": "data/raw/eth3d/pipes/images/dslr_images_undistorted/DSC_0634.JPG",
+            "bytes": 10385068,
+            "sha256": "661b824a1db24687e7ba7aa9efefc12d3efc9d95994bd75473363de7e496dcf7",
+            "format": "JPEG",
+            "mode": "RGB",
+            "width": 6220,
+            "height": 4141,
+            "shape": [
+              4141,
+              6220,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": false
+          },
+          "camera_model": "PINHOLE",
+          "K_source": [
+            [
+              3430.27,
+              0,
+              3119.2
+            ],
+            [
+              0,
+              3429.23,
+              2057.75
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "K_internal": [
+            [
+              3430.27,
+              0,
+              3118.7
+            ],
+            [
+              0,
+              3429.23,
+              2057.25
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "image_id": "2",
+          "quaternion_wxyz": [
+            0.715931,
+            0.697633,
+            0.0176306,
+            -0.0209686
+          ],
+          "translation_m": [
+            0.291006,
+            0.181953,
+            0.0599135
+          ],
+          "camera_id": "0",
+          "name": "dslr_images_undistorted/DSC_0635.JPG",
+          "image": {
+            "path": "data/raw/eth3d/pipes/images/dslr_images_undistorted/DSC_0635.JPG",
+            "bytes": 10346406,
+            "sha256": "d0f5a55f79373850317eab550438058e765a75ba90c2f411c9a20317a7dbb049",
+            "format": "JPEG",
+            "mode": "RGB",
+            "width": 6220,
+            "height": 4141,
+            "shape": [
+              4141,
+              6220,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": false
+          },
+          "camera_model": "PINHOLE",
+          "K_source": [
+            [
+              3430.27,
+              0,
+              3119.2
+            ],
+            [
+              0,
+              3429.23,
+              2057.75
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "K_internal": [
+            [
+              3430.27,
+              0,
+              3118.7
+            ],
+            [
+              0,
+              3429.23,
+              2057.25
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ]
+        }
+      ],
+      "point_cloud": {
+        "path": "data/raw/eth3d/pipes/scan_clean/scan1.ply",
+        "bytes": 363796644,
+        "sha256": "545ee63521bb605d538c7e71d27685863b558c167a4c2af20f2ab0e9d10da556",
+        "format": "binary_little_endian",
+        "elements": [
+          {
+            "name": "vertex",
+            "count": 24253058,
+            "properties": [
+              [
+                "x",
+                "<f4"
+              ],
+              [
+                "y",
+                "<f4"
+              ],
+              [
+                "z",
+                "<f4"
+              ],
+              [
+                "red",
+                "u1"
+              ],
+              [
+                "green",
+                "u1"
+              ],
+              [
+                "blue",
+                "u1"
+              ]
+            ]
+          },
+          {
+            "name": "camera",
+            "count": 1,
+            "properties": [
+              [
+                "view_px",
+                "<f4"
+              ],
+              [
+                "view_py",
+                "<f4"
+              ],
+              [
+                "view_pz",
+                "<f4"
+              ],
+              [
+                "x_axisx",
+                "<f4"
+              ],
+              [
+                "x_axisy",
+                "<f4"
+              ],
+              [
+                "x_axisz",
+                "<f4"
+              ],
+              [
+                "y_axisx",
+                "<f4"
+              ],
+              [
+                "y_axisy",
+                "<f4"
+              ],
+              [
+                "y_axisz",
+                "<f4"
+              ],
+              [
+                "z_axisx",
+                "<f4"
+              ],
+              [
+                "z_axisy",
+                "<f4"
+              ],
+              [
+                "z_axisz",
+                "<f4"
+              ],
+              [
+                "focal",
+                "<f4"
+              ],
+              [
+                "scalex",
+                "<f4"
+              ],
+              [
+                "scaley",
+                "<f4"
+              ],
+              [
+                "centerx",
+                "<f4"
+              ],
+              [
+                "centery",
+                "<f4"
+              ],
+              [
+                "viewportx",
+                "<i4"
+              ],
+              [
+                "viewporty",
+                "<i4"
+              ],
+              [
+                "k1",
+                "<f4"
+              ],
+              [
+                "k2",
+                "<f4"
+              ]
+            ]
+          }
+        ],
+        "vertices_decoded": 24253058,
+        "nonfinite_xyz_count": 0,
+        "xyz_min_m": [
+          -8.199299812316895,
+          -3.441999912261963,
+          -1.1356630325317383
+        ],
+        "xyz_max_m": [
+          8.74779987335205,
+          2.426100015640259,
+          1.7068369388580322
+        ],
+        "unit_basis": "ETH3D metric convention; not inferred from coordinate magnitudes",
+        "coordinate_frame": "eth3d_pipes_scan1",
+        "scan_alignment_applied": false
+      },
+      "scan_alignment": {
+        "path": "data/raw/eth3d/pipes/scan_clean/scan_alignment.mlp",
+        "matrix_as_published": [
+          [
+            1.0,
+            -1.49012e-08,
+            -1.49012e-08,
+            -0.0440822
+          ],
+          [
+            1.49012e-08,
+            1.0,
+            1.78814e-07,
+            0.106912
+          ],
+          [
+            1.49012e-08,
+            -1.78814e-07,
+            1.0,
+            0.0895982
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "applied": false
+      },
+      "transform_chain": "scan-local -> MLP scan-to-world -> images.txt world-to-camera",
+      "unit": "m",
+      "calibration_geometry_validated": false,
+      "checks": [
+        {
+          "name": "ETH3D PINHOLE camera record",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D image metadata structure",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D observation line present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D 1: matching image name",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D 1: actual dimensions match cameras.txt",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D 1: finite extrinsic fields",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D 1: original/internal pixel conventions match config",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D 2: matching image name",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D 2: actual dimensions match cameras.txt",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D 2: finite extrinsic fields",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D 2: original/internal pixel conventions match config",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D scan mesh entry present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D MLP refers to selected scan",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "ETH3D scan alignment metadata finite",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "PLY binary format",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "PLY payload byte count",
+          "passed": true,
+          "detail": "declared=363796644; file=363796644"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=100000"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=vertex; records=53058"
+        },
+        {
+          "name": "PLY chunk readable",
+          "passed": true,
+          "detail": "element=camera; records=1"
+        },
+        {
+          "name": "PLY no unparsed tail",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    },
+    "xyzibd": {
+      "status": "passed",
+      "subset": "val",
+      "scene": "000000",
+      "sensor": "photoneo",
+      "capture_type": "real_val",
+      "frame_count": 3,
+      "frames": [
+        {
+          "frame_id": "000000",
+          "camera_record_key": "0",
+          "image": {
+            "path": "data/raw/xyzibd/val/000000/gray_photoneo/000000.png",
+            "bytes": 4259755,
+            "sha256": "9906803777c971887fc11327229e7f88ef0717734813a6792a277fe4eb5e0181",
+            "format": "PNG",
+            "mode": "RGB",
+            "width": 2064,
+            "height": 1544,
+            "shape": [
+              1544,
+              2064,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": true
+          },
+          "depth": {
+            "path": "data/raw/xyzibd/val/000000/depth_photoneo/000000.png",
+            "bytes": 1180450,
+            "sha256": "420dee4f0f3052726c73deb5f81327214e4dfd9a3dc2fdb8dde724a8166b644f",
+            "format": "PNG",
+            "mode": "I;16",
+            "width": 2064,
+            "height": 1544,
+            "shape": [
+              1544,
+              2064
+            ],
+            "dtype": "uint16",
+            "decoded": true,
+            "raw_statistics": {
+              "pixel_count": 3186816,
+              "zero_count": 1480591,
+              "nan_count": 0,
+              "inf_count": 0,
+              "finite_positive_count": 1706225,
+              "finite_positive_ratio": 0.5354011653010403,
+              "dtype_max_code_count": 0,
+              "raw_min": 0,
+              "raw_max": 14435,
+              "positive_min": 4457,
+              "positive_max": 14435
+            },
+            "depth_to_m": 0.0001,
+            "positive_range_m": [
+              0.44570000000000004,
+              1.4435
+            ],
+            "validity_note": "Finite-positive/zero statistics only. Zero is excluded from usable depth; no undocumented extra sentinel is silently classified as invalid."
+          },
+          "K_source": [
+            [
+              2329.0373825994757,
+              0.0,
+              1056.724360034255
+            ],
+            [
+              0.0,
+              2329.791889630588,
+              721.6946082848939
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "depth_scale_mm_per_raw_unit": 0.1,
+          "R_w2c_as_published": [
+            0.9999752161051676,
+            -0.0034193209879854964,
+            -0.006098909142999326,
+            0.002952485248047022,
+            0.9971832986408284,
+            -0.07494263984106213,
+            0.0063381438771268625,
+            0.07492246720846266,
+            0.9971689529625419
+          ],
+          "t_w2c_raw_mm": [
+            -9.762608298196898,
+            41.46077883210124,
+            15.136561891912775
+          ],
+          "translation_to_m": 0.001,
+          "object_annotation_count": 31
+        },
+        {
+          "frame_id": "000001",
+          "camera_record_key": "1",
+          "image": {
+            "path": "data/raw/xyzibd/val/000000/gray_photoneo/000001.png",
+            "bytes": 4420758,
+            "sha256": "2688cf5eede37dea8301961d778f6c6469a3051cc50ebca28a0f91015c33c254",
+            "format": "PNG",
+            "mode": "RGB",
+            "width": 2064,
+            "height": 1544,
+            "shape": [
+              1544,
+              2064,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": true
+          },
+          "depth": {
+            "path": "data/raw/xyzibd/val/000000/depth_photoneo/000001.png",
+            "bytes": 1172065,
+            "sha256": "ee0b8c62b8ded464a061ecdfc43c159d145daae478d5f64f52aaf01562f4bbd3",
+            "format": "PNG",
+            "mode": "I;16",
+            "width": 2064,
+            "height": 1544,
+            "shape": [
+              1544,
+              2064
+            ],
+            "dtype": "uint16",
+            "decoded": true,
+            "raw_statistics": {
+              "pixel_count": 3186816,
+              "zero_count": 1428560,
+              "nan_count": 0,
+              "inf_count": 0,
+              "finite_positive_count": 1758256,
+              "finite_positive_ratio": 0.5517281198537977,
+              "dtype_max_code_count": 0,
+              "raw_min": 0,
+              "raw_max": 13012,
+              "positive_min": 3144,
+              "positive_max": 13012
+            },
+            "depth_to_m": 0.0001,
+            "positive_range_m": [
+              0.3144,
+              1.3012000000000001
+            ],
+            "validity_note": "Finite-positive/zero statistics only. Zero is excluded from usable depth; no undocumented extra sentinel is silently classified as invalid."
+          },
+          "K_source": [
+            [
+              2329.0373825994757,
+              0.0,
+              1056.724360034255
+            ],
+            [
+              0.0,
+              2329.791889630588,
+              721.6946082848939
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "depth_scale_mm_per_raw_unit": 0.1,
+          "R_w2c_as_published": [
+            0.9973111678262245,
+            -0.0063915968826779215,
+            0.0729995443730576,
+            -0.012124294296473232,
+            0.9680665032800407,
+            0.250399043328407,
+            -0.07226865208230561,
+            -0.25061123607317926,
+            0.9653864005101852
+          ],
+          "t_w2c_raw_mm": [
+            -80.99693618581661,
+            -249.2397283867827,
+            54.826256526605
+          ],
+          "translation_to_m": 0.001,
+          "object_annotation_count": 31
+        },
+        {
+          "frame_id": "000002",
+          "camera_record_key": "2",
+          "image": {
+            "path": "data/raw/xyzibd/val/000000/gray_photoneo/000002.png",
+            "bytes": 4065743,
+            "sha256": "c54f756a7d7b65ac7b3f7b63b11b91fe378a8439dfd10af0aab90e525ce4592b",
+            "format": "PNG",
+            "mode": "RGB",
+            "width": 2064,
+            "height": 1544,
+            "shape": [
+              1544,
+              2064,
+              3
+            ],
+            "dtype": "uint8",
+            "decoded": true,
+            "rgb_channels_identical": true
+          },
+          "depth": {
+            "path": "data/raw/xyzibd/val/000000/depth_photoneo/000002.png",
+            "bytes": 1275969,
+            "sha256": "eb8690977ff73c97867db46921d682f999d31a3aa403b95df40d5699df16bf1e",
+            "format": "PNG",
+            "mode": "I;16",
+            "width": 2064,
+            "height": 1544,
+            "shape": [
+              1544,
+              2064
+            ],
+            "dtype": "uint16",
+            "decoded": true,
+            "raw_statistics": {
+              "pixel_count": 3186816,
+              "zero_count": 1406815,
+              "nan_count": 0,
+              "inf_count": 0,
+              "finite_positive_count": 1780001,
+              "finite_positive_ratio": 0.5585515448648432,
+              "dtype_max_code_count": 0,
+              "raw_min": 0,
+              "raw_max": 10673,
+              "positive_min": 5633,
+              "positive_max": 10673
+            },
+            "depth_to_m": 0.0001,
+            "positive_range_m": [
+              0.5633,
+              1.0673000000000001
+            ],
+            "validity_note": "Finite-positive/zero statistics only. Zero is excluded from usable depth; no undocumented extra sentinel is silently classified as invalid."
+          },
+          "K_source": [
+            [
+              2329.0373825994757,
+              0.0,
+              1056.724360034255
+            ],
+            [
+              0.0,
+              2329.791889630588,
+              721.6946082848939
+            ],
+            [
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "depth_scale_mm_per_raw_unit": 0.1,
+          "R_w2c_as_published": [
+            0.9613414059991712,
+            0.015439239621924845,
+            -0.2749246656235675,
+            -0.0005096060800851623,
+            0.99852466655835,
+            0.05429357729597933,
+            0.27535751806810843,
+            -0.05205495803656242,
+            0.959931327588555
+          ],
+          "t_w2c_raw_mm": [
+            225.10617034239684,
+            -77.19568422214755,
+            64.82456572284451
+          ],
+          "translation_to_m": 0.001,
+          "object_annotation_count": 31
+        }
+      ],
+      "pose_fields": [
+        "R_w2c",
+        "t_w2c"
+      ],
+      "same_size_does_not_prove_pixel_registration": true,
+      "cross_sensor_alignment_assumed": false,
+      "gray_storage_note": "Selected gray PNGs may use RGB storage with identical planes; no conversion was written.",
+      "calibration_geometry_validated": false,
+      "checks": [
+        {
+          "name": "XYZ-IBD 000000: finite intrinsics with positive focal lengths",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000000: positive depth scale",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/xyzibd/val/000000/depth_photoneo/000000.png: scalar depth image",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/xyzibd/val/000000/depth_photoneo/000000.png: integer raw depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/xyzibd/val/000000/depth_photoneo/000000.png: contains usable positive depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000000: image/depth dimensions agree",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000000: dimensions match selected-sensor config",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000000: gray signal and 16-bit depth",
+          "passed": true,
+          "detail": "image storage=RGB; shape=[1544, 2064, 3]; depth=uint16"
+        },
+        {
+          "name": "XYZ-IBD 000000: published world-to-camera fields present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000000: annotation key present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD default frame calibration matches config",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000001: finite intrinsics with positive focal lengths",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000001: positive depth scale",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/xyzibd/val/000000/depth_photoneo/000001.png: scalar depth image",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/xyzibd/val/000000/depth_photoneo/000001.png: integer raw depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/xyzibd/val/000000/depth_photoneo/000001.png: contains usable positive depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000001: image/depth dimensions agree",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000001: dimensions match selected-sensor config",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000001: gray signal and 16-bit depth",
+          "passed": true,
+          "detail": "image storage=RGB; shape=[1544, 2064, 3]; depth=uint16"
+        },
+        {
+          "name": "XYZ-IBD 000001: published world-to-camera fields present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000001: annotation key present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000002: finite intrinsics with positive focal lengths",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000002: positive depth scale",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/xyzibd/val/000000/depth_photoneo/000002.png: scalar depth image",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/xyzibd/val/000000/depth_photoneo/000002.png: integer raw depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "data/raw/xyzibd/val/000000/depth_photoneo/000002.png: contains usable positive depth",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000002: image/depth dimensions agree",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000002: dimensions match selected-sensor config",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000002: gray signal and 16-bit depth",
+          "passed": true,
+          "detail": "image storage=RGB; shape=[1544, 2064, 3]; depth=uint16"
+        },
+        {
+          "name": "XYZ-IBD 000002: published world-to-camera fields present",
+          "passed": true,
+          "detail": ""
+        },
+        {
+          "name": "XYZ-IBD 000002: annotation key present",
+          "passed": true,
+          "detail": ""
+        }
+      ]
+    }
+  },
+  "project_readers_executed": false,
+  "unit_tests_executed": false,
+  "geometric_algorithms_executed": false,
+  "raw_files_modified": false,
+  "sources": {
+    "redwood": {
+      "source_url": "https://www.open3d.org/docs/0.19.0/python_api/open3d.data.SampleRedwoodRGBDImages.html",
+      "source_scene_label": "living-room1",
+      "scene_label_basis": "Open3D sample API documentation",
+      "download_url": "https://github.com/isl-org/open3d_downloads/releases/download/20220301-data/SampleRedwoodRGBDImages.zip",
+      "acquired_at": null,
+      "acquired_at_status": "unknown; supplied already extracted by user",
+      "release_version": null,
+      "release_version_status": "local download version not independently established",
+      "license_name": null,
+      "license_status": "pending_exact_sample_upstream_confirmation",
+      "license_reference": "https://redwood-data.org/indoor/",
+      "license_notes": "Open3D identifies this sample as living-room1. The upstream indoor page returned timeout/502 during review. The ICL-NUIM page declares CC BY 3.0, but applicability to this redistributed/augmented sample is not assumed. The public-domain license of the separate Redwood 3dscan collection is not applied to this sample.\n",
+      "additional_reference": "https://www.doc.ic.ac.uk/~ahanda/VaFRIC/iclnuim.html",
+      "checked_on": "2026-11-25"
+    },
+    "eth3d": {
+      "source_url": "https://www.eth3d.net/datasets",
+      "acquired_at": null,
+      "acquired_at_status": "unknown; original user download date not supplied",
+      "release_version": null,
+      "release_version_status": "identified locally by retained archives and selected-file hashes",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_status": "confirmed_on_official_site",
+      "license_reference": "https://www.eth3d.net/",
+      "license_notes": "Attribution; NonCommercial; ShareAlike. See linked license text.",
+      "checked_on": "2026-11-25"
+    },
+    "xyzibd": {
+      "source_url": "https://huggingface.co/datasets/bop-benchmark/xyzibd",
+      "acquired_at": null,
+      "acquired_at_status": "unknown; original user download date not supplied",
+      "release_version": null,
+      "release_version_status": "retained base/val archives; exact upstream revision unknown",
+      "license_name": "CC BY-NC-SA 4.0",
+      "license_status": "confirmed_on_official_dataset_card",
+      "license_reference": "https://huggingface.co/datasets/bop-benchmark/xyzibd",
+      "license_notes": "Attribution; NonCommercial; ShareAlike. See official dataset card.",
+      "checked_on": "2026-11-25"
+    }
+  },
+  "input_fingerprints": [
+    {
+      "path": "data/manifests/minimal_samples.yaml",
+      "bytes": 3050,
+      "sha256": "c9c91a5174baa7bcc99f9a41dfa0edc2b6ec9ac527d202c8744f392b6d754626"
+    },
+    {
+      "path": "scripts/audit_minimal_data.py",
+      "bytes": 24287,
+      "sha256": "b011908102ea2682e3d0ecd23fef35f5331ee868d4be9ffdfbc2c54fb3bda5b8"
+    },
+    {
+      "path": "configs/redwood.yaml",
+      "bytes": 2068,
+      "sha256": "becc8c0d59a1659bf0f17d1858a53b05282752f75961a11d1ba05e22bafac56e"
+    },
+    {
+      "path": "data/manifests/redwood_frames.csv",
+      "bytes": 2217,
+      "sha256": "c6b6397e0187010c0a56aee7c7665e1a53fe01d67e39d2eb3131730a36a04fe3"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/camera_primesense.json",
+      "bytes": 125,
+      "sha256": "69ec0cb6a0beeead2551e332e1f728df6d1fe37f4b056410580733d2dbc54259"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/rgbd.match",
+      "bytes": 160,
+      "sha256": "6da5acb7945e539950ae800ef5d3c416a3bad958ee5450b9480834394b746bcb"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00000.jpg",
+      "bytes": 63425,
+      "sha256": "29468161241d7ef92312991cf0019d7ccf199db1fafbf783d27288ef279d270a"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00000.png",
+      "bytes": 93238,
+      "sha256": "3eff7854dd5f056fe6f67ce68999a632fbc1fe6f3555cc00f83528312d6cb186"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00001.jpg",
+      "bytes": 63254,
+      "sha256": "99afaf2e053d57f63b0ef730e6c32d2ae313ad2ef9e83218e253f020188a61df"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00001.png",
+      "bytes": 93572,
+      "sha256": "9c2a4fc35748ecc883e0142e5353a4d6da22afde9702db3a580ed767aa2b17f2"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00002.jpg",
+      "bytes": 63672,
+      "sha256": "2c540e0a3c76973b32bcff184ca5dfdec074f262615c4bb5b4d40370429905bd"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00002.png",
+      "bytes": 93413,
+      "sha256": "98041b11392817c2781b8853953aa483f707cc19b1c1a9ab2eab6fccac8ee240"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00003.jpg",
+      "bytes": 63241,
+      "sha256": "0ceb63f92fa3c37fe594d480593ff85422c32bcefbfbe468b628af33eeb5f6b3"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00003.png",
+      "bytes": 93869,
+      "sha256": "1861e3fc0fc69c60c98d38730f0c8b5e57eba3311b6499356122e73fb3745849"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/color/00004.jpg",
+      "bytes": 63495,
+      "sha256": "f32bc60e53da906355e57f879ffabc1195203de19964f3b6e1bd17d1ab14b4ec"
+    },
+    {
+      "path": "data/raw/redwood/SampleRedwoodRGBDImages/depth/00004.png",
+      "bytes": 93943,
+      "sha256": "b1dbfb18965ff45e6a927bef653181a4f3a7a99e6638d1190064c3f0dbc60f29"
+    },
+    {
+      "path": "configs/eth3d.yaml",
+      "bytes": 2921,
+      "sha256": "01ab46c171a8d288473eed52cd38587554a607301c776ce5f6d4edb1cf6da69c"
+    },
+    {
+      "path": "data/raw/eth3d/pipes/dslr_calibration_undistorted/cameras.txt",
+      "bytes": 168,
+      "sha256": "c578c441c9fe0aa0624cca280eaa6881e48d7a8df1a106fe27482da80636aecc"
+    },
+    {
+      "path": "data/raw/eth3d/pipes/dslr_calibration_undistorted/images.txt",
+      "bytes": 971781,
+      "sha256": "52313d210be6c18191fea051655a41f6b67a365e4ef3d99b8bc8940c63eb1256"
+    },
+    {
+      "path": "data/raw/eth3d/pipes/images/dslr_images_undistorted/DSC_0634.JPG",
+      "bytes": 10385068,
+      "sha256": "661b824a1db24687e7ba7aa9efefc12d3efc9d95994bd75473363de7e496dcf7"
+    },
+    {
+      "path": "data/raw/eth3d/pipes/images/dslr_images_undistorted/DSC_0635.JPG",
+      "bytes": 10346406,
+      "sha256": "d0f5a55f79373850317eab550438058e765a75ba90c2f411c9a20317a7dbb049"
+    },
+    {
+      "path": "data/raw/eth3d/pipes/scan_clean/scan_alignment.mlp",
+      "bytes": 304,
+      "sha256": "ab3d5ceccfc97354e82b718d1a2a23dee54fdfefb791167d6187a3936e92e7b4"
+    },
+    {
+      "path": "data/raw/eth3d/pipes/scan_clean/scan1.ply",
+      "bytes": 363796644,
+      "sha256": "545ee63521bb605d538c7e71d27685863b558c167a4c2af20f2ab0e9d10da556"
+    },
+    {
+      "path": "configs/xyzibd.yaml",
+      "bytes": 2351,
+      "sha256": "5667c21a3765346c5618c6bda8b7cbfd127ea7b610cbbc25469d96b483e5b0bf"
+    },
+    {
+      "path": "data/manifests/xyzibd_frames.csv",
+      "bytes": 987647,
+      "sha256": "3e7f6f310a43430f6a1ce22d1b1be0f62b59c2b16d16d907024037cc4033daf7"
+    },
+    {
+      "path": "data/raw/xyzibd/val/000000/scene_camera_photoneo.json",
+      "bytes": 31755,
+      "sha256": "6378f77420ca1f3e76ffac02a8b933f756c9f8929359f9828a715cfce2ba9716"
+    },
+    {
+      "path": "data/raw/xyzibd/val/000000/scene_gt_photoneo.json",
+      "bytes": 1102367,
+      "sha256": "840c04d0161968c4ec5bd155a0da8b5fbb3ed15ca561b8a9d8f480e76808c2fb"
+    },
+    {
+      "path": "data/raw/xyzibd/val/000000/gray_photoneo/000000.png",
+      "bytes": 4259755,
+      "sha256": "9906803777c971887fc11327229e7f88ef0717734813a6792a277fe4eb5e0181"
+    },
+    {
+      "path": "data/raw/xyzibd/val/000000/depth_photoneo/000000.png",
+      "bytes": 1180450,
+      "sha256": "420dee4f0f3052726c73deb5f81327214e4dfd9a3dc2fdb8dde724a8166b644f"
+    },
+    {
+      "path": "data/raw/xyzibd/val/000000/gray_photoneo/000001.png",
+      "bytes": 4420758,
+      "sha256": "2688cf5eede37dea8301961d778f6c6469a3051cc50ebca28a0f91015c33c254"
+    },
+    {
+      "path": "data/raw/xyzibd/val/000000/depth_photoneo/000001.png",
+      "bytes": 1172065,
+      "sha256": "ee0b8c62b8ded464a061ecdfc43c159d145daae478d5f64f52aaf01562f4bbd3"
+    },
+    {
+      "path": "data/raw/xyzibd/val/000000/gray_photoneo/000002.png",
+      "bytes": 4065743,
+      "sha256": "c54f756a7d7b65ac7b3f7b63b11b91fe378a8439dfd10af0aab90e525ce4592b"
+    },
+    {
+      "path": "data/raw/xyzibd/val/000000/depth_photoneo/000002.png",
+      "bytes": 1275969,
+      "sha256": "eb8690977ff73c97867db46921d682f999d31a3aa403b95df40d5699df16bf1e"
+    }
+  ],
+  "overall_basic_read_status": "passed"
+}

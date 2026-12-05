@@ -1,0 +1,6 @@
+"archive_path","extract_root","removed_wrapper","status","archive_bytes"
+"data/archives/eth3d/pipes_dslr_undistorted.7z","data/raw/eth3d","","extracted","145321540"
+"data/archives/eth3d/pipes_scan_clean.7z","data/raw/eth3d","","extracted","160866047"
+"data/archives/eth3d/pipes_dslr_scan_eval.7z","data/raw/eth3d","","extracted","53851871"
+"data/archives/xyzibd/xyzibd_base.zip","data/raw/xyzibd","xyzibd/","extracted","3121"
+"data/archives/xyzibd/xyzibd_val.zip","data/raw/xyzibd","xyzibd_val/","extracted","7710607370"

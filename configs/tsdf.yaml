@@ -1,0 +1,18 @@
+project_root: ..
+task: tsdf
+seed: 0
+dataset:
+  name: redwood
+inputs:
+  frame_manifest: null
+  trajectory: null
+required_inputs: [frame_manifest, trajectory]
+required_fields: [geometry.world_frame, geometry.pose_direction]
+geometry:
+  world_frame: null
+  pose_direction: null
+  unit: m
+parameters:
+  voxel_size_m: 0.01
+  sdf_trunc_m: 0.04
+output_dir: outputs/tsdf

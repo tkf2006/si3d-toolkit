@@ -1,0 +1,53 @@
+{
+  "organized_at": "2026-11-24",
+  "dataset": "eth3d",
+  "scene": "pipes",
+  "clean_point_cloud": {
+    "path": "data/raw/eth3d/pipes/scan_clean/scan1.ply",
+    "vertex_count_declared_in_header": 24253058,
+    "has_rgb_properties": true
+  },
+  "evaluation_point_cloud": {
+    "path": "data/raw/eth3d/pipes/dslr_scan_eval/scan1.ply",
+    "vertex_count_declared_in_header": 11482717,
+    "has_rgb_properties": false
+  },
+  "scan_to_world": {
+    "source": "data/raw/eth3d/pipes/scan_clean/scan_alignment.mlp",
+    "source_frame": "eth3d_pipes_scan1",
+    "target_frame": "eth3d_pipes_world",
+    "matrix": [
+      [
+        1.0,
+        -1.49012E-08,
+        -1.49012E-08,
+        -0.0440822
+      ],
+      [
+        1.49012E-08,
+        1.0,
+        1.78814E-07,
+        0.106912
+      ],
+      [
+        1.49012E-08,
+        -1.78814E-07,
+        1.0,
+        0.0895982
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "applied": false
+  },
+  "camera_model": "PINHOLE",
+  "image_count": 14,
+  "unit": "m",
+  "length_unit_basis": "ETH3D metric dataset/benchmark convention; not numerically validated",
+  "transform_chain": "scan-local -> scan_alignment.mlp -> world -> images.txt world-to-camera -> camera",
+  "scope": "file organization and metadata transcription only; no point processing, tests, or experiments"
+}

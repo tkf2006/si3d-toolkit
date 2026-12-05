@@ -1,0 +1,55 @@
+# Local sample paths; W1 readers verified on 2026-11-25.
+project_root: ..
+task: rgbd_to_cloud
+seed: 0
+dataset:
+  name: redwood
+  scene: SampleRedwoodRGBDImages
+  sensor: primesense
+  frame_id: "00000"
+  sensor_label_source: camera_primesense.json
+  physical_scene_description: null
+inputs:
+  rgb: data/raw/redwood/SampleRedwoodRGBDImages/color/00000.jpg
+  depth: data/raw/redwood/SampleRedwoodRGBDImages/depth/00000.png
+  intrinsics: data/raw/redwood/SampleRedwoodRGBDImages/camera_primesense.json
+  pairing: data/raw/redwood/SampleRedwoodRGBDImages/rgbd.match
+  trajectory: data/raw/redwood/SampleRedwoodRGBDImages/trajectory.log
+  frame_manifest: data/manifests/redwood_frames.csv
+required_inputs: [rgb, depth, intrinsics, pairing]
+required_fields: [dataset.scene, dataset.sensor, dataset.frame_id, camera.width, camera.height, camera.K, camera.calibration_source, camera.depth_to_m, camera.depth_semantics, camera.rgb_depth_registered, geometry.coordinate_frame]
+camera:
+  model: PINHOLE
+  width: 640
+  height: 480
+  K:
+    - [525.0, 0.0, 319.5]
+    - [0.0, 525.0, 239.5]
+    - [0.0, 0.0, 1.0]
+  calibration_source: data/raw/redwood/SampleRedwoodRGBDImages/camera_primesense.json
+  source_intrinsic_array_order: column_major
+  pixel_origin: top_left_pixel_center
+  source_pixel_origin: top_left_pixel_center
+  pixel_offset_to_internal: [0.0, 0.0]
+  depth_to_m: 0.001
+  original_depth_unit: mm
+  depth_scale_source: Open3D SampleRedwoodRGBDImages format documentation
+  depth_semantics: z
+  rgb_depth_registered: true
+  registration_basis: Open3D Redwood sample convention; not numerically validated
+  trajectory_direction: null
+geometry:
+  coordinate_frame: redwood_primesense_camera
+  coordinate_frame_template: redwood_primesense_camera_{frame_id}
+  unit: m
+output_dir: outputs/redwood
+parameters:
+  max_depth_m: null
+preparation:
+  status: unified_minimal_read_checked
+  unified_read_report: outputs/checks/readers/read_report.json
+  minimal_sample_manifest: data/manifests/minimal_samples.yaml
+  selected_frame_ids: ["00000", "00001", "00002", "00003", "00004"]
+  basic_read_audit: data/manifests/minimal_read_audit.json
+  geometric_validation_performed: false
+  point_processing_performed: false

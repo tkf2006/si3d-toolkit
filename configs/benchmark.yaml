@@ -1,0 +1,31 @@
+project_root: ..
+task: benchmark
+seed: 0
+dataset:
+  name: point_cloud
+  source_id: null
+inputs:
+  point_cloud: null
+required_inputs: [point_cloud]
+required_fields: [dataset.source_id, geometry.coordinate_frame, geometry.original_to_m]
+geometry:
+  coordinate_frame: null
+  original_to_m: null
+  unit: m
+experiment:
+  vary_one_factor_at_a_time: true
+  repeats: 3
+  seeds: [0, 1, 2]
+  baseline:
+    noise_std_m: 0.0
+    retained_fraction: 1.0
+    outlier_ratio: 0.0
+  factors:
+    noise_std_m: [0.001, 0.003, 0.005]
+    retained_fraction: [0.75, 0.5, 0.25]
+    outlier_ratio: [0.05, 0.1, 0.2]
+  methods: [plane]
+  independent_reference: null
+  record_runtime: true
+  record_peak_memory_if_available: true
+output_dir: outputs/benchmark

@@ -1,0 +1,490 @@
+{
+  "schema_version": "0.1",
+  "synthetic": true,
+  "purpose": "Data-object examples only; no real-dataset or geometry experiment.",
+  "array_specs": {
+    "rgbd_frame": {
+      "depth": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "uint16"
+      },
+      "color_image": {
+        "shape": [
+          2,
+          3,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "valid_mask": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "bool"
+      }
+    },
+    "point_cloud": {
+      "points": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "point_colors": {
+        "shape": [
+          3,
+          3
+        ],
+        "dtype": "float64"
+      },
+      "intensity": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64"
+      },
+      "valid_mask": {
+        "shape": [
+          3
+        ],
+        "dtype": "bool"
+      },
+      "confidence": {
+        "shape": [
+          3
+        ],
+        "dtype": "float64"
+      }
+    },
+    "gray_depth_frame": {
+      "depth": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "uint16"
+      },
+      "gray_image": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "uint8"
+      },
+      "valid_mask": {
+        "shape": [
+          2,
+          3
+        ],
+        "dtype": "bool"
+      }
+    }
+  },
+  "objects": {
+    "rgbd_frame": {
+      "source": {
+        "dataset": "synthetic_schema_examples",
+        "sensor": "synthetic_rgbd",
+        "scene": "schema_demo",
+        "frame_id": "rgbd_0",
+        "files": [],
+        "version": null,
+        "acquired_at": null,
+        "license_reference": null,
+        "missing_fields": {
+          "version": "Synthetic example has no upstream release.",
+          "acquired_at": "Generated in memory; not downloaded or captured.",
+          "license_reference": "No external dataset files are included.",
+          "files": "All arrays are defined in examples/data_objects.py."
+        }
+      },
+      "coordinate_frame": "synthetic_rgbd_camera",
+      "unit": "m",
+      "points": null,
+      "depth": [
+        [
+          1000,
+          0,
+          1500
+        ],
+        [
+          2000,
+          2500,
+          3000
+        ]
+      ],
+      "point_colors": null,
+      "color_image": [
+        [
+          [
+            255,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            255,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0,
+            255
+          ],
+          [
+            255,
+            255,
+            255
+          ],
+          [
+            128,
+            128,
+            128
+          ]
+        ]
+      ],
+      "gray_image": null,
+      "intensity": null,
+      "valid_mask": [
+        [
+          true,
+          false,
+          true
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "confidence": null,
+      "normals": null,
+      "intrinsics": {
+        "width": 3,
+        "height": 2,
+        "matrix": [
+          [
+            500.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            500.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model": "PINHOLE",
+        "source": "Explicit synthetic calibration; not a real sensor.",
+        "distortion": null
+      },
+      "transforms": [],
+      "depth_to_m": 0.001,
+      "depth_semantics": "z",
+      "rgb_depth_registered": true,
+      "timestamp_s": null,
+      "missing_fields": {
+        "confidence": "No confidence measurement is simulated.",
+        "transforms": "Example stays in its camera frame; no world pose is defined.",
+        "source.version": "Synthetic example has no upstream release.",
+        "source.acquired_at": "Generated in memory; not downloaded or captured.",
+        "source.license_reference": "No external dataset files are included.",
+        "source.files": "All arrays are defined in examples/data_objects.py.",
+        "points": "Not supplied by caller; the source-specific reason is not yet verified.",
+        "point_colors": "Not applicable to the geometry representation in this object.",
+        "gray_image": "Not supplied by caller; the source-specific reason is not yet verified.",
+        "intensity": "Not applicable to the geometry representation in this object.",
+        "normals": "Not applicable to the geometry representation in this object.",
+        "timestamp_s": "Timestamp not supplied; source.frame_id identifies the frame/view."
+      },
+      "metadata": {
+        "synthetic": true,
+        "pixel_origin": "top_left_pixel_center_0",
+        "image_frame": "synthetic_rgbd_camera",
+        "original_length_unit": "mm",
+        "original_to_m": 0.001,
+        "original_depth_unit": "mm",
+        "unit_conversion_source": "Synthetic encoding is defined in this example.",
+        "depth_scale_source": "One raw depth unit is defined as one millimetre.",
+        "depth_invalid_values": [
+          0
+        ],
+        "normalizations_applied": []
+      }
+    },
+    "point_cloud": {
+      "source": {
+        "dataset": "synthetic_schema_examples",
+        "sensor": "synthetic_scanner",
+        "scene": "schema_demo",
+        "frame_id": "cloud_0",
+        "files": [],
+        "version": null,
+        "acquired_at": null,
+        "license_reference": null,
+        "missing_fields": {
+          "version": "Synthetic example has no upstream release.",
+          "acquired_at": "Generated in memory; not downloaded or captured.",
+          "license_reference": "No external dataset files are included.",
+          "files": "All arrays are defined in examples/data_objects.py."
+        }
+      },
+      "coordinate_frame": "synthetic_scan",
+      "unit": "m",
+      "points": [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.1,
+          0.0,
+          1.1
+        ],
+        [
+          0.0,
+          0.2,
+          1.2
+        ]
+      ],
+      "depth": null,
+      "point_colors": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "color_image": null,
+      "gray_image": null,
+      "intensity": [
+        12.0,
+        24.0,
+        36.0
+      ],
+      "valid_mask": [
+        true,
+        true,
+        true
+      ],
+      "confidence": [
+        0.9,
+        0.8,
+        0.7
+      ],
+      "normals": null,
+      "intrinsics": null,
+      "transforms": [
+        {
+          "matrix": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.1
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "source_frame": "synthetic_scan",
+          "target_frame": "synthetic_world",
+          "unit": "m",
+          "provenance": "Explicit synthetic translation; not applied to points."
+        }
+      ],
+      "depth_to_m": null,
+      "depth_semantics": null,
+      "rgb_depth_registered": null,
+      "timestamp_s": null,
+      "missing_fields": {
+        "intrinsics": "This point-cloud example has no camera/image.",
+        "source.version": "Synthetic example has no upstream release.",
+        "source.acquired_at": "Generated in memory; not downloaded or captured.",
+        "source.license_reference": "No external dataset files are included.",
+        "source.files": "All arrays are defined in examples/data_objects.py.",
+        "depth": "Not supplied by caller; the source-specific reason is not yet verified.",
+        "color_image": "Not supplied by caller; the source-specific reason is not yet verified.",
+        "gray_image": "Not supplied by caller; the source-specific reason is not yet verified.",
+        "normals": "Not supplied by caller; the source-specific reason is not yet verified.",
+        "depth_to_m": "Not applicable to the geometry representation in this object.",
+        "depth_semantics": "Not applicable to the geometry representation in this object.",
+        "rgb_depth_registered": "Not applicable: no RGB/depth pair in this object.",
+        "timestamp_s": "Timestamp not supplied; source.frame_id identifies the frame/view."
+      },
+      "metadata": {
+        "synthetic": true,
+        "original_length_unit": "m",
+        "original_to_m": 1.0,
+        "unit_conversion_source": "Synthetic points are defined directly in metres.",
+        "intensity_semantics": "Synthetic arbitrary units, not RGB/confidence.",
+        "confidence_semantics": "Synthetic scores in [0,1]; not measured sensor confidence.",
+        "normalizations_applied": []
+      }
+    },
+    "gray_depth_frame": {
+      "source": {
+        "dataset": "synthetic_schema_examples",
+        "sensor": "synthetic_gray_depth",
+        "scene": "schema_demo",
+        "frame_id": "gray_0",
+        "files": [],
+        "version": null,
+        "acquired_at": null,
+        "license_reference": null,
+        "missing_fields": {
+          "version": "Synthetic example has no upstream release.",
+          "acquired_at": "Generated in memory; not downloaded or captured.",
+          "license_reference": "No external dataset files are included.",
+          "files": "All arrays are defined in examples/data_objects.py."
+        }
+      },
+      "coordinate_frame": "synthetic_gray_depth_camera",
+      "unit": "m",
+      "points": null,
+      "depth": [
+        [
+          10000,
+          12000,
+          0
+        ],
+        [
+          15000,
+          16000,
+          18000
+        ]
+      ],
+      "point_colors": null,
+      "color_image": null,
+      "gray_image": [
+        [
+          10,
+          40,
+          0
+        ],
+        [
+          120,
+          180,
+          240
+        ]
+      ],
+      "intensity": null,
+      "valid_mask": [
+        [
+          true,
+          true,
+          false
+        ],
+        [
+          true,
+          true,
+          true
+        ]
+      ],
+      "confidence": null,
+      "normals": null,
+      "intrinsics": {
+        "width": 3,
+        "height": 2,
+        "matrix": [
+          [
+            500.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            500.0,
+            0.5
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "model": "PINHOLE",
+        "source": "Explicit synthetic calibration for the gray/depth example.",
+        "distortion": null
+      },
+      "transforms": [],
+      "depth_to_m": 0.0001,
+      "depth_semantics": "z",
+      "rgb_depth_registered": null,
+      "timestamp_s": 1.25,
+      "missing_fields": {
+        "source.version": "Synthetic example has no upstream release.",
+        "source.acquired_at": "Generated in memory; not downloaded or captured.",
+        "source.license_reference": "No external dataset files are included.",
+        "source.files": "All arrays are defined in examples/data_objects.py.",
+        "points": "Not supplied by caller; the source-specific reason is not yet verified.",
+        "point_colors": "Not applicable to the geometry representation in this object.",
+        "color_image": "Not supplied by caller; the source-specific reason is not yet verified.",
+        "intensity": "Not applicable to the geometry representation in this object.",
+        "normals": "Not applicable to the geometry representation in this object.",
+        "confidence": "Not supplied by caller; the source-specific reason is not yet verified.",
+        "rgb_depth_registered": "Not applicable: no RGB/depth pair in this object.",
+        "transforms": "No pose/extrinsics supplied; no identity pose assumed."
+      },
+      "metadata": {
+        "synthetic": true,
+        "pixel_origin": "top_left_pixel_center_0",
+        "image_frame": "synthetic_gray_depth_camera",
+        "gray_depth_registered": true,
+        "timestamp_reference": "Synthetic clock starts at 0 seconds.",
+        "original_length_unit": "mm",
+        "original_to_m": 0.001,
+        "original_depth_unit": "0.1 mm per raw count",
+        "unit_conversion_source": "Synthetic metric source uses millimetres.",
+        "depth_scale_source": "One raw count is defined as 0.1 millimetre.",
+        "depth_invalid_values": [
+          0
+        ],
+        "normalizations_applied": []
+      }
+    }
+  }
+}

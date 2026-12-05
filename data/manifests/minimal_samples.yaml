@@ -1,0 +1,69 @@
+schema_version: 1
+project_root: ../..
+stage: week1_data_preparation
+selected_on: "2026-11-25"
+selection_policy: Reference existing raw files; do not copy or process them.
+samples:
+  redwood:
+    config: configs/redwood.yaml
+    index: data/manifests/redwood_frames.csv
+    frame_ids: ["00000", "00001", "00002", "00003", "00004"]
+  eth3d:
+    config: configs/eth3d.yaml
+    index: data/manifests/eth3d_views.csv
+    scene: pipes
+    image_ids: ["1", "2"]
+    image_names:
+      - dslr_images_undistorted/DSC_0634.JPG
+      - dslr_images_undistorted/DSC_0635.JPG
+    point_cloud: data/raw/eth3d/pipes/scan_clean/scan1.ply
+  xyzibd:
+    config: configs/xyzibd.yaml
+    index: data/manifests/xyzibd_frames.csv
+    subset: val
+    scene: "000000"
+    sensor: photoneo
+    frame_ids: ["000000", "000001", "000002"]
+source_records:
+  redwood:
+    source_url: https://www.open3d.org/docs/0.19.0/python_api/open3d.data.SampleRedwoodRGBDImages.html
+    source_scene_label: living-room1
+    scene_label_basis: Open3D sample API documentation
+    download_url: https://github.com/isl-org/open3d_downloads/releases/download/20220301-data/SampleRedwoodRGBDImages.zip
+    acquired_at: null
+    acquired_at_status: unknown; supplied already extracted by user
+    release_version: null
+    release_version_status: local download version not independently established
+    license_name: null
+    license_status: pending_exact_sample_upstream_confirmation
+    license_reference: https://redwood-data.org/indoor/
+    license_notes: >
+      Open3D identifies this sample as living-room1. The upstream indoor page
+      returned timeout/502 during review. The ICL-NUIM page declares CC BY 3.0,
+      but applicability to this redistributed/augmented sample is not assumed.
+      The public-domain license of the separate Redwood 3dscan collection is
+      not applied to this sample.
+    additional_reference: https://www.doc.ic.ac.uk/~ahanda/VaFRIC/iclnuim.html
+    checked_on: "2026-11-25"
+  eth3d:
+    source_url: https://www.eth3d.net/datasets
+    acquired_at: null
+    acquired_at_status: unknown; original user download date not supplied
+    release_version: null
+    release_version_status: identified locally by retained archives and selected-file hashes
+    license_name: CC BY-NC-SA 4.0
+    license_status: confirmed_on_official_site
+    license_reference: https://www.eth3d.net/
+    license_notes: Attribution; NonCommercial; ShareAlike. See linked license text.
+    checked_on: "2026-11-25"
+  xyzibd:
+    source_url: https://huggingface.co/datasets/bop-benchmark/xyzibd
+    acquired_at: null
+    acquired_at_status: unknown; original user download date not supplied
+    release_version: null
+    release_version_status: retained base/val archives; exact upstream revision unknown
+    license_name: CC BY-NC-SA 4.0
+    license_status: confirmed_on_official_dataset_card
+    license_reference: https://huggingface.co/datasets/bop-benchmark/xyzibd
+    license_notes: Attribution; NonCommercial; ShareAlike. See official dataset card.
+    checked_on: "2026-11-25"

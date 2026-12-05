@@ -1,0 +1,82 @@
+project_root: ..
+task: laser_to_rgb
+seed: 0
+dataset:
+  name: eth3d
+  scene: pipes
+  sensor: Faro Focus X 330
+  frame_id: "1"
+inputs:
+  point_cloud: data/raw/eth3d/pipes/scan_clean/scan1.ply
+  image: data/raw/eth3d/pipes/images/dslr_images_undistorted/DSC_0634.JPG
+  cameras: data/raw/eth3d/pipes/dslr_calibration_undistorted/cameras.txt
+  images: data/raw/eth3d/pipes/dslr_calibration_undistorted/images.txt
+  scan_alignment: data/raw/eth3d/pipes/scan_clean/scan_alignment.mlp
+  evaluation_point_cloud: data/raw/eth3d/pipes/dslr_scan_eval/scan1.ply
+  evaluation_alignment: data/raw/eth3d/pipes/dslr_scan_eval/scan_alignment.mlp
+  view_manifest: data/manifests/eth3d_views.csv
+  metadata: data/manifests/eth3d_metadata.json
+required_inputs: [point_cloud, image, cameras, images, scan_alignment]
+required_fields: [dataset.sensor, dataset.frame_id, calibration.image_name, geometry.coordinate_frame, geometry.point_cloud_coordinate_space, geometry.original_length_unit, geometry.original_to_m, geometry.scan_alignment_status]
+calibration:
+  image_root: data/raw/eth3d/pipes/images
+  image_name: dslr_images_undistorted/DSC_0634.JPG
+  image_id: 1
+  camera_id: 0
+  image_version: undistorted
+  expected_camera_model: PINHOLE
+  quaternion_order: [qw, qx, qy, qz]
+  extrinsic_direction: world_to_camera
+  quaternion_wxyz: [0.714118, 0.695542, -0.0574465, 0.0543732]
+  translation_m: [0.841517, 0.181774, 0.202188]
+  world_frame: eth3d_pipes_world
+  camera_frame: eth3d_pipes_camera_1
+  transform_chain: scan_local_to_world_from_mlp_then_world_to_camera_from_images_txt
+camera:
+  model: PINHOLE
+  width: 6220
+  height: 4141
+  # Internal K uses top-left pixel CENTER as (0,0).
+  K:
+    - [3430.27, 0.0, 3118.7]
+    - [0.0, 3429.23, 2057.25]
+    - [0.0, 0.0, 1.0]
+  # Preserve raw cameras.txt values; do not apply this shift twice.
+  K_source:
+    - [3430.27, 0.0, 3119.2]
+    - [0.0, 3429.23, 2057.75]
+    - [0.0, 0.0, 1.0]
+  pixel_origin: top_left_pixel_center
+  source_pixel_origin: top_left_image_corner
+  pixel_offset_to_internal: [-0.5, -0.5]
+  intrinsics_conversion_basis: ETH3D PINHOLE pixel-origin convention
+  intrinsics_conversion_status: handled_once_by_eth3d_reader
+  calibration_source: data/raw/eth3d/pipes/dslr_calibration_undistorted/cameras.txt
+geometry:
+  coordinate_frame: eth3d_pipes_scan1
+  # Original clean scan remains local. An exported, already-aligned cloud must
+  # instead declare world and use eth3d_pipes_world as coordinate_frame.
+  point_cloud_coordinate_space: scan_local
+  original_length_unit: m
+  original_to_m: 1.0
+  scan_alignment_status: supplied_in_mlp_not_applied
+  unit: m
+output_dir: outputs/eth3d
+parameters:
+  pixel_rounding: floor_uv_plus_half
+  same_pixel_policy: nearest_z
+  projection_chunk_size: 200000
+  overlay_alpha: 0.65
+preparation:
+  status: unified_minimal_read_checked
+  unified_read_report: outputs/checks/readers/read_report.json
+  minimal_sample_manifest: data/manifests/minimal_samples.yaml
+  selected_image_ids: ["1", "2"]
+  selected_image_names:
+    - dslr_images_undistorted/DSC_0634.JPG
+    - dslr_images_undistorted/DSC_0635.JPG
+  basic_read_audit: data/manifests/minimal_read_audit.json
+  geometric_validation_performed: false
+  clean_vertex_count_from_header: 24253058
+  evaluation_vertex_count_from_header: 11482717
+  point_processing_performed: false
