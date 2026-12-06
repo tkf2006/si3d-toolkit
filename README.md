@@ -134,10 +134,16 @@ foreach ($view in @("1", "2")) {
 ```powershell
 python examples/xyzibd_to_cloud.py --frame-ids 000000 000001 000002
 python examples/xyzibd_to_cloud.py --frame-id 000000 --show
+# 当前 000000 场景、Photoneo 000000 帧的零件区域；其他视角需重选 ROI
+python examples/xyzibd_to_cloud.py --frame-id 000000 --roi 480 360 1000 820 --detail --show
 ```
 
 默认保存到 `outputs/xyzibd/frame_<帧号>/`，文件结构与 Redwood 一致。
 逐帧 K、`depth_scale` 和外参由读取器解析；灰度与深度的像素配准未独立验证，因此不按灰度给点云赋色。
+`--detail` 额外保存 `point_cloud_detail.png/json`：用局部深度色标及估计法线的明暗显示已有点，空洞保持为空。
+`--roi U V WIDTH HEIGHT` 仅裁剪细节图和交互窗口，完整 `cloud.ply/npz` 仍保留全部有效点。
+交互窗口默认使用法线明暗、1 像素点径，隐藏远离场景的相机原点坐标轴；可用 `--color-mode depth` 切回深度色彩。
+法线估计半径默认为 2.5 mm，只影响明暗，不移动点、不补洞；不表示灰度纹理、实例分割或物理精度验证。
 
 三条线均可通过 `python -m si3d run --config configs/<数据集>.yaml` 处理配置默认帧，其中 `<数据集>` 替换为 `redwood`、`eth3d` 或 `xyzibd`。
 批量与 `--show` 使用上述示例；多帧显示时关闭当前窗口再继续。重复运行会替换同目录的同名文件。

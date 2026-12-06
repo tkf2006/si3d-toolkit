@@ -108,8 +108,139 @@ def save_point_cloud(data: SpatialData, path: str | Path) -> None:
     path.with_suffix(".json").write_text(info_text + "\n", encoding="utf-8")
 
 
+def _cloud_pixel_uv(data: SpatialData) -> np.ndarray:
+    uv = np.asarray(data.metadata.get("pixel_uv"))
+    if (data.intrinsics is None or uv.shape != (len(data.points), 2)
+            or uv.dtype.kind not in "iu"):
+        raise DataValidationError("A pixel ROI/detail view requires backprojected pixel_uv and intrinsics.")
+    if not ((uv >= 0).all() and (uv[:, 0] < data.intrinsics.width).all()
+            and (uv[:, 1] < data.intrinsics.height).all()):
+        raise DataValidationError("pixel_uv is outside the source image.")
+    return uv
+
+
+def _display_cloud(
+    data: SpatialData, *, roi_uvwh=None, color_mode: str = "depth", normal_radius_m: float = 0.0025,
+):
+    """Prepare a display copy; ROI and synthetic lighting never alter saved XYZ/RGB."""
+    if color_mode not in ("depth", "normals"):
+        raise DataValidationError("color_mode must be 'depth' or 'normals'.")
+    if (isinstance(normal_radius_m, (bool, np.bool_))
+            or not isinstance(normal_radius_m, (int, float, np.integer, np.floating))
+            or not np.isfinite(normal_radius_m) or normal_radius_m <= 0):
+        raise DataValidationError("normal_radius_m must be finite and positive.")
+    pcd = to_open3d(data)
+    indices = np.arange(len(data.points))
+    roi = None
+    if roi_uvwh is not None:
+        uv = _cloud_pixel_uv(data)
+        roi = np.asarray(roi_uvwh)
+        if roi.shape != (4,) or roi.dtype.kind not in "iu":
+            raise DataValidationError("roi_uvwh must contain four integers: u, v, width, height.")
+        u, v, width, height = map(int, roi)
+        if (u < 0 or v < 0 or width <= 0 or height <= 0
+                or u + width > data.intrinsics.width or v + height > data.intrinsics.height):
+            raise DataValidationError("roi_uvwh must be a positive rectangle inside the source image.")
+        indices = np.flatnonzero((uv[:, 0] >= u) & (uv[:, 0] < u + width)
+                                & (uv[:, 1] >= v) & (uv[:, 1] < v + height))
+        if not len(indices):
+            raise DataValidationError("No measured points remain in the display ROI.")
+        pcd = pcd.select_by_index(indices.tolist())
+
+    import open3d as o3d
+
+    z = np.asarray(pcd.points)[:, 2]
+    lower, upper = np.percentile(z, [1, 99])
+    if upper <= lower:
+        upper = lower + 1e-6
+    if color_mode == "normals":
+        if len(z) < 3:
+            raise DataValidationError("Normal shading requires at least three measured points.")
+        # Estimate directions only. No smoothing, resampling, meshing or hole filling.
+        pcd.estimate_normals(o3d.geometry.KDTreeSearchParamHybrid(radius=float(normal_radius_m), max_nn=40))
+        pcd.orient_normals_towards_camera_location([0, 0, 0])
+        light = np.array([-0.4, -0.5, -1.0])
+        light /= np.linalg.norm(light)
+        shade = 0.2 + 0.8 * np.clip(np.asarray(pcd.normals) @ light, 0, 1)
+        colors = np.array([0.64, 0.78, 0.95])[None, :] * shade[:, None]
+        pcd.colors = o3d.utility.Vector3dVector(colors)
+    elif data.point_colors is None:
+        from matplotlib import colormaps
+
+        normalized = np.clip((z - lower) / (upper - lower), 0, 1)
+        pcd.colors = o3d.utility.Vector3dVector(colormaps["viridis"](normalized)[:, :3])
+    return pcd, indices, {
+        "source_point_count": len(data.points), "displayed_points": len(indices),
+        "roi_uvwh": None if roi is None else roi.tolist(),
+        "color_source": ("estimated normal lighting; synthetic, not measured appearance"
+                         if color_mode == "normals" else
+                         "registered RGB" if data.point_colors is not None else "camera Z; display only"),
+        "normal_radius_m": float(normal_radius_m) if color_mode == "normals" else None,
+        "depth_color_limits_m": [float(lower), float(upper)],
+        "source_geometry_modified": False, "hole_filling": False,
+    }
+
+
+def save_point_cloud_detail_preview(
+    data: SpatialData, path: str | Path, *, roi_uvwh=None, normal_radius_m: float = 0.0025,
+) -> dict:
+    """Rasterize measured points at their original pixels: local Z and normal lighting.
+
+    All valid ROI points are used, with no display subsampling. Empty pixels stay
+    dark. Neither gray texture nor GT masks are used. This is a camera-pixel view
+    of existing geometry, not a completed surface or a new depth reconstruction.
+    """
+    pcd, indices, report = _display_cloud(
+        data, roi_uvwh=roi_uvwh, color_mode="normals", normal_radius_m=normal_radius_m,
+    )
+    if data.depth is None:
+        raise DataValidationError("A detail raster requires the original camera depth context.")
+    uv = _cloud_pixel_uv(data)[indices]
+    u, v, width, height = (report["roi_uvwh"] or
+                           [0, 0, data.intrinsics.width, data.intrinsics.height])
+    points = np.asarray(pcd.points)
+    colors = np.asarray(pcd.colors)
+    depth = np.full((height, width), np.nan)
+    lighting = np.empty((height, width, 3))
+    lighting[:] = [0.035, 0.045, 0.065]
+    x, y = uv[:, 0] - u, uv[:, 1] - v
+    depth[y, x] = points[:, 2]
+    lighting[y, x] = colors
+
+    from matplotlib import colormaps
+    from matplotlib.backends.backend_agg import FigureCanvasAgg
+    from matplotlib.figure import Figure
+
+    figure = Figure(figsize=(13, 6), layout="constrained")
+    FigureCanvasAgg(figure)
+    first, second = figure.subplots(1, 2)
+    plot = first.imshow(np.ma.masked_invalid(depth), cmap=colormaps["viridis"].with_extremes(bad="#090c11"),
+                        vmin=report["depth_color_limits_m"][0], vmax=report["depth_color_limits_m"][1],
+                        interpolation="nearest")
+    figure.colorbar(plot, ax=first, shrink=0.65, label="Camera Z / m (ROI 1-99% range)")
+    first.set_title("Local depth | measured points only")
+    second.imshow(lighting, interpolation="nearest")
+    second.set_title("Normal lighting | same measured points")
+    for axis in (first, second):
+        axis.axis("off")
+    figure.suptitle(
+        f"{data.source.dataset} | {data.source.sensor} | frame {data.source.frame_id}\n"
+        f"ROI [{u}, {v}, {width}, {height}] | {len(indices):,} points | dark pixels = no point; no hole filling",
+        fontsize=11,
+    )
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=180)
+    figure.clear()
+    report.update({"path": path.name, "view": "original camera pixel raster", "sampling": "none"})
+    path.with_suffix(".json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return report
+
+
 def show_point_cloud(
-    data: SpatialData, *, axis_size_m: float = 0.25, window_name: str = "SI3D colored point cloud"
+    data: SpatialData, *, axis_size_m: float = 0.25, window_name: str = "SI3D colored point cloud",
+    roi_uvwh=None, color_mode: str = "depth", normal_radius_m: float = 0.0025,
+    point_size: float | None = None, show_axes: bool = True,
 ) -> None:
     """Show camera XYZ (right/down/forward) and axes without changing points."""
     if (
@@ -119,25 +250,42 @@ def show_point_cloud(
         or axis_size_m <= 0
     ):
         raise DataValidationError("axis_size_m must be a finite positive number.")
-    pcd = to_open3d(data)
+    if point_size is not None and (
+        isinstance(point_size, (bool, np.bool_))
+        or not isinstance(point_size, (int, float, np.integer, np.floating))
+        or not np.isfinite(point_size) or point_size <= 0
+    ):
+        raise DataValidationError("point_size must be finite and positive.")
+    pcd, _, _ = _display_cloud(data, roi_uvwh=roi_uvwh, color_mode=color_mode, normal_radius_m=normal_radius_m)
 
     import open3d as o3d
 
-    if data.point_colors is None:
-        # 仅为窗口生成 Z 伪彩色，不写入科学点云或冒充传感器颜色。
-        from matplotlib import colormaps
-
-        z = np.asarray(pcd.points)[:, 2]
-        lower, upper = np.percentile(z, [1, 99])
-        span = upper - lower
-        normalized = np.clip((z - lower) / span, 0, 1) if span > 0 else np.zeros_like(z)
-        pcd.colors = o3d.utility.Vector3dVector(colormaps["viridis"](normalized)[:, :3])
-
-    axes = o3d.geometry.TriangleMesh.create_coordinate_frame(
-        size=float(axis_size_m), origin=[0, 0, 0]
-    )
+    geometries = [pcd]
+    if show_axes:
+        geometries.append(o3d.geometry.TriangleMesh.create_coordinate_frame(size=float(axis_size_m), origin=[0, 0, 0]))
+    if point_size is not None:
+        viewer = o3d.visualization.Visualizer()
+        if not viewer.create_window(window_name=window_name, width=1280, height=800):
+            raise OSError("Unable to create the Open3D viewer window.")
+        try:
+            for geometry in geometries:
+                viewer.add_geometry(geometry)
+            options = viewer.get_render_option()
+            options.point_size = float(point_size)
+            options.background_color = np.array([0.035, 0.045, 0.065])
+            # Normal colors already contain lighting; avoid applying it twice.
+            options.light_on = color_mode != "normals"
+            control = viewer.get_view_control()
+            control.set_lookat(pcd.get_center())
+            control.set_front([0, 0, -1])
+            control.set_up([0, -1, 0])
+            control.set_zoom(0.75)
+            viewer.run()
+        finally:
+            viewer.destroy_window()
+        return
     o3d.visualization.draw_geometries(
-        [pcd, axes], window_name=window_name, width=1280, height=800,
+        geometries, window_name=window_name, width=1280, height=800,
         lookat=pcd.get_center(), front=[0, 0, -1], up=[0, -1, 0], zoom=0.65,
     )
 

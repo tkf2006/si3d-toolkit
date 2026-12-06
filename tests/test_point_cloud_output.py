@@ -8,7 +8,10 @@ import pytest
 from si3d.core.errors import DataValidationError
 from si3d.core.models import CameraIntrinsics, DataSource, RigidTransform, SpatialData
 from si3d.transforms import backproject_rgbd, transform_point_cloud
-from si3d.visualization import save_point_cloud, show_coordinate_frames, show_point_cloud, to_open3d
+from si3d.visualization import (
+    _display_cloud, save_point_cloud, save_point_cloud_detail_preview,
+    show_coordinate_frames, show_point_cloud, to_open3d,
+)
 
 o3d = pytest.importorskip("open3d", reason="Point cloud I/O requires the optional full dependencies.")
 
@@ -118,6 +121,71 @@ def test_display_passes_original_coordinates_and_axes_to_backend(cloud, monkeypa
     np.testing.assert_array_equal(np.asarray(pcd.points), before)
     np.testing.assert_array_equal(cloud.points, before)
     assert captured["kwargs"]["up"] == [0, -1, 0]
+
+
+def test_display_roi_retains_exact_source_points_and_does_not_recolor_input(cloud):
+    before_points, before_colors = cloud.points.copy(), cloud.point_colors.copy()
+    displayed, indices, report = _display_cloud(cloud, roi_uvwh=[1, 0, 1, 2])
+    np.testing.assert_array_equal(indices, [2])
+    np.testing.assert_array_equal(np.asarray(displayed.points), before_points[[2]])
+    np.testing.assert_array_equal(np.asarray(displayed.colors), before_colors[[2]])
+    np.testing.assert_array_equal(cloud.points, before_points)
+    np.testing.assert_array_equal(cloud.point_colors, before_colors)
+    assert report["displayed_points"] == 1 and report["source_point_count"] == 3
+    for roi in ([0, 0, 3, 1], [0.0, 0, 1, 1], [-1, 0, 1, 1], [0, 0, 0, 1], [1, 0, 1, 1]):
+        with pytest.raises(DataValidationError):
+            _display_cloud(cloud, roi_uvwh=roi)
+
+
+def test_normal_detail_preserves_depth_hole_and_exact_geometry(tmp_path):
+    pytest.importorskip("matplotlib")
+    depth = np.full((7, 7), 1000, dtype=np.uint16)
+    depth[3, 3] = 0
+    frame = SpatialData(
+        source=DataSource("synthetic", "plane", "unit_test", "0"), coordinate_frame="camera_0", unit="m",
+        depth=depth, depth_to_m=0.001, depth_semantics="z",
+        intrinsics=CameraIntrinsics(7, 7, np.array([[1000, 0, 3], [0, 1000, 3], [0, 0, 1]]), "PINHOLE", "synthetic"),
+    )
+    data = backproject_rgbd(frame)
+    before = data.points.copy()
+    displayed, indices, _ = _display_cloud(data, color_mode="normals", normal_radius_m=0.004)
+    np.testing.assert_array_equal(np.asarray(displayed.points), before)
+    np.testing.assert_array_equal(indices, np.arange(48))
+    normals = np.asarray(displayed.normals)
+    np.testing.assert_allclose(normals, np.tile([0, 0, -1], (48, 1)), atol=1e-12)
+    report = save_point_cloud_detail_preview(data, tmp_path / "detail.png", roi_uvwh=[1, 1, 5, 5], normal_radius_m=0.004)
+    assert report["displayed_points"] == 24 and report["sampling"] == "none"
+    assert report["hole_filling"] is False and report["source_geometry_modified"] is False
+    assert "estimated normal" in report["color_source"]
+    np.testing.assert_array_equal(data.points, before)
+    assert data.point_colors is None and data.normals is None
+    assert data.depth[3, 3] == 0 and data.metadata["pixel_to_point"][3, 3] == -1
+    assert json.loads((tmp_path / "detail.json").read_text(encoding="utf-8")) == report
+
+
+def test_detail_viewer_sets_small_points_and_destroys_window_on_exit(cloud, monkeypatch):
+    from types import SimpleNamespace
+
+    captured = {}
+    options = SimpleNamespace()
+    class Viewer:
+        def create_window(self, **kwargs):
+            return True
+        def add_geometry(self, geometry):
+            captured.setdefault("geometries", []).append(geometry)
+        def get_render_option(self):
+            return options
+        def get_view_control(self):
+            return SimpleNamespace(**{name: lambda *args: None for name in ("set_lookat", "set_front", "set_up", "set_zoom")})
+        def run(self):
+            raise RuntimeError("synthetic window close")
+        def destroy_window(self):
+            captured["destroyed"] = True
+    monkeypatch.setattr(o3d.visualization, "Visualizer", Viewer)
+    with pytest.raises(RuntimeError, match="synthetic window close"):
+        show_point_cloud(cloud, point_size=1, show_axes=False)
+    assert options.point_size == 1
+    assert len(captured["geometries"]) == 1 and captured["destroyed"] is True
 
 
 def test_unsupported_file_extension_is_rejected(tmp_path, cloud):
